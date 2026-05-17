@@ -1,0 +1,39 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Next.js build output
+.next/
+out/
+
+# Production deploy bundles
+dist/
+deploy/
+
+# Volunteer & stats data (often contains personal info)
+data/volunteers.json
+data/stats.json
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
+*.swp
+
+# Environment
+.env
+.env*.local
+
+# TypeScript
+*.tsbuildinfo
+next-env.d.ts
+
+# Optional original branding images (large rasters that we vectorise)
+public/branding-source/*
+!public/branding-source/.gitkeep
