@@ -9,6 +9,7 @@ import {
   resolveFormspreeActionUrl,
 } from "@/lib/formspree-utils";
 import { FORMSPREE_ENDPOINT } from "@/lib/site-config";
+import { notifyStatsUpdated, recordVolunteer } from "@/lib/stats-api";
 
 type Status = "idle" | "submitting" | "success" | "error";
 
@@ -106,6 +107,17 @@ export default function VolunteerSignup({
         setStatus("error");
         return;
       }
+
+      await recordVolunteer({
+        name: form.name,
+        email: form.email,
+        state: form.state,
+        district: form.district,
+        age: form.age ? Number(form.age) : 0,
+        role: form.role,
+        message: form.message,
+      });
+      notifyStatsUpdated();
 
       setStatus("success");
     } catch {
