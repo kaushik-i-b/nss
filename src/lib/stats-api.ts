@@ -5,10 +5,6 @@ export type LiveStats = {
   programmes: number;
 };
 
-/** PHP endpoints (work on Hostinger static hosting). */
-export const STATS_API_URL = "/api/nss-stats.php";
-export const VOLUNTEER_API_URL = "/api/nss-volunteer.php";
-
 export const NSS_STATS_UPDATED_EVENT = "nss:stats-updated";
 
 export function notifyStatsUpdated(): void {
@@ -19,7 +15,7 @@ export function notifyStatsUpdated(): void {
 
 export async function fetchLiveStats(): Promise<LiveStats | null> {
   try {
-    const response = await fetch(`${STATS_API_URL}?_=${Date.now()}`, {
+    const response = await fetch(`/api/stats?_=${Date.now()}`, {
       cache: "no-store",
     });
     if (!response.ok) return null;
@@ -48,7 +44,7 @@ export async function recordVolunteer(payload: {
   message: string;
 }): Promise<LiveStats | null> {
   try {
-    const response = await fetch(VOLUNTEER_API_URL, {
+    const response = await fetch("/api/volunteers", {
       method: "POST",
       headers: { "Content-Type": "application/json", Accept: "application/json" },
       body: JSON.stringify(payload),
