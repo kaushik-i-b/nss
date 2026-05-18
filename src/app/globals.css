@@ -2,16 +2,22 @@
 
 :root {
   --background: #ffffff;
-  --foreground: #0c1b2a;
+  --foreground: #0b1a2a;
   --brand-blue: #0a3d62;
   --brand-blue-dark: #062a45;
-  --brand-blue-soft: #e8f1f8;
-  --brand-saffron: #f26a1a;
+  --brand-blue-soft: #eef4fa;
+  --brand-blue-mist: #f5f9fc;
+  --brand-saffron: #ee6f1a;
   --brand-saffron-dark: #c84e0a;
+  --brand-saffron-soft: #fff1e6;
   --brand-green: #128a36;
   --brand-gold: #d4a017;
   --muted: #5b6b7c;
-  --border: #e2e8f0;
+  --muted-2: #7a8898;
+  --border: #e4ebf2;
+  --border-strong: #cfdbe6;
+  --shadow-card: 0 18px 40px -22px rgba(8, 36, 60, 0.22);
+  --shadow-card-strong: 0 28px 60px -28px rgba(8, 36, 60, 0.32);
 }
 
 @theme inline {
@@ -26,15 +32,25 @@
   -moz-osx-font-smoothing: grayscale;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-geist-sans), "Helvetica Neue", Arial, sans-serif;
   line-height: 1.6;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--brand-saffron);
+  color: #ffffff;
 }
 
 .section {
-  padding: 5rem 0;
+  padding: 5.5rem 0;
 }
 
 @media (max-width: 768px) {
@@ -44,25 +60,46 @@ body {
 }
 
 .container-narrow {
-  max-width: 72rem;
+  max-width: 76rem;
   margin: 0 auto;
-  padding: 0 1.5rem;
+  padding: 0 1.25rem;
+}
+
+@media (min-width: 768px) {
+  .container-narrow {
+    padding: 0 2rem;
+  }
 }
 
 .eyebrow {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
   text-transform: uppercase;
-  letter-spacing: 0.14em;
-  font-size: 0.78rem;
-  font-weight: 700;
+  letter-spacing: 0.16em;
+  font-size: 0.72rem;
+  font-weight: 800;
   color: var(--brand-saffron);
-  margin-bottom: 0.75rem;
+  margin-bottom: 0.85rem;
+}
+
+.eyebrow::before {
+  content: "";
+  display: inline-block;
+  width: 18px;
+  height: 2px;
+  background: var(--brand-saffron);
+  border-radius: 2px;
 }
 
 .h-divider {
-  width: 56px;
+  width: 60px;
   height: 3px;
-  background: var(--brand-saffron);
+  background: linear-gradient(
+    to right,
+    var(--brand-saffron),
+    var(--brand-gold)
+  );
   border-radius: 2px;
   margin-bottom: 1.25rem;
 }
@@ -71,86 +108,114 @@ body {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: 0.5rem;
   background: var(--brand-saffron);
   color: #ffffff;
   font-weight: 600;
-  padding: 0.85rem 1.5rem;
-  border-radius: 6px;
-  transition: background 0.2s ease;
+  padding: 0.9rem 1.6rem;
+  border-radius: 8px;
+  letter-spacing: 0.01em;
+  box-shadow: 0 8px 18px -8px rgba(238, 111, 26, 0.5);
+  transition: background 0.18s ease, transform 0.18s ease,
+    box-shadow 0.18s ease;
 }
 
 .btn-primary:hover {
   background: var(--brand-saffron-dark);
+  transform: translateY(-1px);
+  box-shadow: 0 12px 24px -10px rgba(200, 78, 10, 0.55);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
 }
 
 .btn-secondary {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: 0.5rem;
   background: transparent;
   color: var(--brand-blue);
   font-weight: 600;
   padding: 0.85rem 1.5rem;
-  border-radius: 6px;
+  border-radius: 8px;
   border: 2px solid var(--brand-blue);
-  transition: all 0.2s ease;
+  transition: all 0.18s ease;
 }
 
 .btn-secondary:hover {
   background: var(--brand-blue);
   color: #ffffff;
+  transform: translateY(-1px);
 }
 
 .btn-ghost-light {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: 0.5rem;
   background: transparent;
   color: #ffffff;
   font-weight: 600;
   padding: 0.85rem 1.5rem;
-  border-radius: 6px;
-  border: 2px solid rgba(255, 255, 255, 0.6);
-  transition: all 0.2s ease;
+  border-radius: 8px;
+  border: 2px solid rgba(255, 255, 255, 0.55);
+  transition: all 0.18s ease;
 }
 
 .btn-ghost-light:hover {
-  background: rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.14);
   border-color: #ffffff;
+  transform: translateY(-1px);
 }
 
 .card {
   background: #ffffff;
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: 14px;
   padding: 1.75rem;
-  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  transition: transform 0.22s ease, box-shadow 0.22s ease,
+    border-color 0.22s ease;
 }
 
 .card:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 18px 36px -20px rgba(10, 61, 98, 0.25);
-  border-color: #cfdbe6;
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-card);
+  border-color: var(--border-strong);
 }
 
 .section-title {
-  font-size: 2.25rem;
+  font-size: 2.15rem;
   font-weight: 800;
   color: var(--brand-blue);
-  line-height: 1.15;
-  letter-spacing: -0.01em;
+  line-height: 1.12;
+  letter-spacing: -0.015em;
 }
 
-@media (min-width: 768px) {
+@media (min-width: 640px) {
   .section-title {
-    font-size: 2.75rem;
+    font-size: 2.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .section-title {
+    font-size: 2.85rem;
   }
 }
 
 .lead {
-  font-size: 1.1rem;
+  font-size: 1.05rem;
   color: var(--muted);
-  max-width: 42rem;
+  max-width: 44rem;
+  line-height: 1.7;
+}
+
+@media (min-width: 768px) {
+  .lead {
+    font-size: 1.125rem;
+  }
 }
 
 .tricolor-bar {
@@ -164,4 +229,61 @@ body {
     var(--brand-green) 66.66%,
     var(--brand-green) 100%
   );
+}
+
+/* Subtle entrance for hero content */
+.fade-up {
+  animation: fade-up 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Reusable pattern for hero / banner backgrounds */
+.bg-paper {
+  background-color: var(--brand-blue-mist);
+  background-image:
+    radial-gradient(
+      circle at 12% 18%,
+      rgba(238, 111, 26, 0.08),
+      transparent 35%
+    ),
+    radial-gradient(
+      circle at 88% 12%,
+      rgba(18, 138, 54, 0.08),
+      transparent 40%
+    ),
+    radial-gradient(
+      circle at 50% 110%,
+      rgba(10, 61, 98, 0.08),
+      transparent 60%
+    );
+}
+
+/* Focus styles */
+:where(a, button, input, select, textarea):focus-visible {
+  outline: 2px solid var(--brand-saffron);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Smoother default for native form controls inside our cards */
+input,
+select,
+textarea {
+  font-family: inherit;
+  color: var(--foreground);
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--muted-2);
 }

@@ -100,17 +100,34 @@ const ZOOM_LINK =
 export default function Home() {
   return (
     <>
-      <section className="bg-[color:var(--brand-blue-soft)]">
-        <div className="container-narrow grid lg:grid-cols-12 gap-10 items-center py-16 sm:py-24">
-          <div className="lg:col-span-7">
+      <section className="bg-paper relative overflow-hidden">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-32 -right-32 w-[480px] h-[480px] rounded-full opacity-40 blur-3xl"
+          style={{
+            background:
+              "radial-gradient(circle, rgba(238,111,26,0.18), transparent 70%)",
+          }}
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -bottom-40 -left-32 w-[520px] h-[520px] rounded-full opacity-40 blur-3xl"
+          style={{
+            background:
+              "radial-gradient(circle, rgba(18,138,54,0.16), transparent 70%)",
+          }}
+        />
+
+        <div className="container-narrow relative grid lg:grid-cols-12 gap-12 items-center py-16 sm:py-20 lg:py-28">
+          <div className="lg:col-span-7 fade-up">
             <span className="eyebrow">A People&apos;s Movement</span>
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-[1.05] tracking-tight text-[color:var(--brand-blue)]">
+            <h1 className="text-[2.4rem] sm:text-5xl lg:text-[3.6rem] font-extrabold leading-[1.05] tracking-tight text-[color:var(--brand-blue)]">
               National Secular Sangh
-              <span className="block text-[color:var(--foreground)] text-3xl sm:text-4xl lg:text-5xl font-bold mt-3">
+              <span className="block text-[color:var(--foreground)] text-2xl sm:text-3xl lg:text-[1.85rem] font-semibold mt-4 leading-snug">
                 Uplifting secular values, fraternity and constitutional spirit.
               </span>
             </h1>
-            <p className="mt-6 text-lg text-[color:var(--muted)] max-w-2xl">
+            <p className="mt-6 text-base sm:text-lg text-[color:var(--muted)] max-w-2xl leading-relaxed">
               We are volunteers from every walk of Indian life working to
               strengthen secular values in society. Inspired by Nehru, Gandhi,
               Ambedkar and other nation builders, we motivate youth to uphold
@@ -130,14 +147,22 @@ export default function Home() {
           </div>
 
           <div className="lg:col-span-5">
-            <div className="relative aspect-square max-w-md mx-auto flex items-center justify-center">
+            <div className="relative aspect-square max-w-[420px] mx-auto flex items-center justify-center">
               <div
                 aria-hidden="true"
-                className="absolute inset-4 rounded-full opacity-70 blur-3xl"
+                className="absolute inset-6 rounded-full opacity-70 blur-3xl"
                 style={{
                   background:
-                    "radial-gradient(circle at 30% 30%, rgba(242,106,26,0.35), transparent 60%), radial-gradient(circle at 70% 70%, rgba(18,138,54,0.30), transparent 60%), radial-gradient(circle at 50% 50%, rgba(10,61,98,0.35), transparent 70%)",
+                    "radial-gradient(circle at 30% 30%, rgba(238,111,26,0.30), transparent 60%), radial-gradient(circle at 70% 70%, rgba(18,138,54,0.26), transparent 60%), radial-gradient(circle at 50% 50%, rgba(10,61,98,0.30), transparent 70%)",
                 }}
+              />
+              <div
+                aria-hidden="true"
+                className="absolute inset-0 rounded-full border border-[color:var(--brand-blue)]/10"
+              />
+              <div
+                aria-hidden="true"
+                className="absolute inset-6 rounded-full border border-[color:var(--brand-blue)]/15"
               />
               <Image
                 src="/branding/nss-logo.png"
@@ -145,7 +170,7 @@ export default function Home() {
                 width={520}
                 height={520}
                 priority
-                className="relative w-full h-auto drop-shadow-[0_20px_40px_rgba(10,61,98,0.35)]"
+                className="relative w-[88%] h-auto drop-shadow-[0_24px_44px_rgba(10,61,98,0.32)]"
               />
             </div>
           </div>
@@ -186,14 +211,15 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="philosophy" className="section bg-white border-t border-[color:var(--border)]">
+      <section
+        id="philosophy"
+        className="section bg-white border-t border-[color:var(--border)]"
+      >
         <div className="container-narrow">
           <div className="max-w-3xl">
             <span className="eyebrow">Our Philosophy</span>
             <div className="h-divider" />
-            <h2 className="section-title">
-              Janavad. Manavavad. Lokvaad.
-            </h2>
+            <h2 className="section-title">Janavad. Manavavad. Lokvaad.</h2>
             <p className="lead mt-4">
               Three living principles guide our idea of a nation. Together they
               affirm a simple truth: a country is its people, and serving the
@@ -202,46 +228,71 @@ export default function Home() {
           </div>
 
           <div className="mt-12 grid md:grid-cols-3 gap-6">
-            {philosophy.map((item, index) => (
-              <article
-                key={item.term}
-                className="card flex flex-col"
-                style={{
-                  borderTop:
-                    index === 0
-                      ? "4px solid var(--brand-saffron)"
-                      : index === 1
-                      ? "4px solid var(--brand-blue)"
-                      : "4px solid var(--brand-green)",
-                }}
-              >
-                <h3 className="text-2xl font-extrabold text-[color:var(--brand-blue)]">
-                  {item.term}
-                </h3>
-                <p className="text-sm font-semibold uppercase tracking-wider text-[color:var(--brand-saffron)] mt-1">
-                  {item.translation}
-                </p>
-                <p className="mt-4 text-[color:var(--foreground)] leading-relaxed">
-                  {item.description}
-                </p>
-              </article>
-            ))}
+            {philosophy.map((item, index) => {
+              const accent =
+                index === 0
+                  ? "var(--brand-saffron)"
+                  : index === 1
+                  ? "var(--brand-blue)"
+                  : "var(--brand-green)";
+              return (
+                <article
+                  key={item.term}
+                  className="card relative flex flex-col overflow-hidden"
+                  style={{ borderTop: `4px solid ${accent}` }}
+                >
+                  <div
+                    aria-hidden="true"
+                    className="absolute -right-10 -top-10 w-32 h-32 rounded-full opacity-[0.07]"
+                    style={{ background: accent }}
+                  />
+                  <span
+                    className="relative text-[11px] font-mono"
+                    style={{ color: accent }}
+                  >
+                    0{index + 1}
+                  </span>
+                  <h3 className="relative mt-2 text-2xl font-extrabold text-[color:var(--brand-blue)]">
+                    {item.term}
+                  </h3>
+                  <p
+                    className="relative text-[11px] font-bold uppercase tracking-[0.18em] mt-1"
+                    style={{ color: accent }}
+                  >
+                    {item.translation}
+                  </p>
+                  <p className="relative mt-4 text-[color:var(--foreground)] leading-relaxed">
+                    {item.description}
+                  </p>
+                </article>
+              );
+            })}
           </div>
 
           <div
-            className="mt-12 rounded-xl p-8 text-white"
+            className="mt-12 rounded-2xl p-8 sm:p-10 text-white relative overflow-hidden"
             style={{
               background:
                 "linear-gradient(135deg, var(--brand-blue) 0%, var(--brand-blue-dark) 100%)",
             }}
           >
-            <p className="text-sm uppercase tracking-[0.3em] text-blue-200">
+            <div
+              aria-hidden="true"
+              className="absolute -right-24 -top-24 w-72 h-72 rounded-full opacity-20 blur-2xl"
+              style={{ background: "var(--brand-saffron)" }}
+            />
+            <div
+              aria-hidden="true"
+              className="absolute -left-20 -bottom-20 w-72 h-72 rounded-full opacity-15 blur-2xl"
+              style={{ background: "var(--brand-green)" }}
+            />
+            <p className="relative text-xs uppercase tracking-[0.3em] text-blue-200 font-bold">
               Our Conviction
             </p>
-            <p className="mt-4 text-2xl sm:text-3xl font-extrabold leading-snug">
+            <p className="relative mt-4 text-2xl sm:text-3xl lg:text-4xl font-extrabold leading-snug">
               Rastravaad = Manavavaad = Lokvaad.
             </p>
-            <p className="mt-3 text-blue-100 max-w-3xl">
+            <p className="relative mt-3 text-blue-100 max-w-3xl leading-relaxed">
               Because Nation means People. To love the nation is to love its
               people, defend their dignity and amplify their voice. This is the
               nationalism we practise — humane, democratic and inclusive.
@@ -367,23 +418,37 @@ export default function Home() {
           </div>
 
           <div
-            className="mt-10 rounded-2xl overflow-hidden border border-[color:var(--border)] shadow-[0_30px_60px_-30px_rgba(10,61,98,0.35)]"
+            className="mt-10 rounded-2xl overflow-hidden border border-[color:var(--brand-blue)]/10 shadow-[0_30px_60px_-28px_rgba(10,61,98,0.45)] relative"
             style={{
               background:
-                "linear-gradient(135deg, var(--brand-blue) 0%, var(--brand-blue-dark) 100%)",
+                "linear-gradient(135deg, #0a3d62 0%, #082f4d 50%, #062a45 100%)",
             }}
           >
-            <div className="grid md:grid-cols-5 gap-0">
+            <div
+              aria-hidden="true"
+              className="absolute -top-32 -right-24 w-[420px] h-[420px] rounded-full opacity-30 blur-3xl"
+              style={{ background: "rgba(238,111,26,0.45)" }}
+            />
+            <div
+              aria-hidden="true"
+              className="absolute -bottom-40 -left-24 w-[420px] h-[420px] rounded-full opacity-25 blur-3xl"
+              style={{ background: "rgba(18,138,54,0.4)" }}
+            />
+
+            <div className="relative grid md:grid-cols-5">
               <div className="md:col-span-2 p-8 sm:p-10 text-white border-b md:border-b-0 md:border-r border-white/10">
-                <p className="text-xs uppercase tracking-[0.3em] text-[color:var(--brand-saffron)] font-bold">
-                  Inauguration
+                <span className="inline-flex items-center gap-2 rounded-full bg-[color:var(--brand-saffron)]/15 text-[color:var(--brand-saffron)] px-3 py-1 text-[11px] font-bold uppercase tracking-[0.18em]">
+                  <span className="w-2 h-2 rounded-full bg-[color:var(--brand-saffron)] animate-pulse" />
+                  Live Today
+                </span>
+                <p className="mt-5 text-[5.5rem] sm:text-[6rem] font-extrabold leading-none tracking-tight">
+                  17
                 </p>
-                <p className="mt-3 text-5xl font-extrabold leading-none">17</p>
-                <p className="mt-1 text-lg font-semibold">May 2026</p>
+                <p className="mt-1 text-xl font-semibold">May 2026</p>
                 <p className="mt-1 text-sm text-blue-100">
                   Sunday • Online via Zoom
                 </p>
-                <div className="mt-6 h-[3px] w-12 bg-[color:var(--brand-saffron)] rounded-full" />
+                <div className="mt-6 h-[3px] w-14 rounded-full bg-[color:var(--brand-saffron)]" />
                 <p className="mt-6 text-blue-100 text-sm leading-relaxed">
                   Be part of a historic moment as the National Secular Sangh is
                   officially inaugurated today.
@@ -394,21 +459,21 @@ export default function Home() {
                 <h3 className="text-2xl sm:text-3xl font-extrabold leading-snug">
                   National Secular Sangh — Inauguration Programme
                 </h3>
-                <p className="mt-3 text-blue-100">
+                <p className="mt-3 text-blue-100 leading-relaxed">
                   Speeches by founding members, the volunteer charter
                   presentation and an open address to youth on Janavad,
                   Manavavad and Lokvaad.
                 </p>
 
-                <div className="mt-6 rounded-xl bg-white/10 border border-white/15 p-4 sm:p-5">
-                  <p className="text-xs uppercase tracking-[0.25em] text-blue-100 font-semibold">
+                <div className="mt-6 rounded-xl bg-white/10 border border-white/15 p-4 sm:p-5 backdrop-blur-sm">
+                  <p className="text-[11px] uppercase tracking-[0.22em] text-blue-100 font-bold">
                     Zoom meeting link
                   </p>
                   <a
                     href={ZOOM_LINK}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-2 block break-all text-sm text-white underline decoration-[color:var(--brand-saffron)] underline-offset-4 hover:text-[color:var(--brand-saffron)]"
+                    className="mt-2 block break-all text-sm text-white underline decoration-[color:var(--brand-saffron)] underline-offset-4 hover:text-[color:var(--brand-saffron)] transition-colors"
                   >
                     {ZOOM_LINK}
                   </a>
@@ -422,6 +487,7 @@ export default function Home() {
                     className="btn-primary"
                   >
                     Join the Zoom Inauguration
+                    <span aria-hidden="true">→</span>
                   </a>
                   <a href="#join" className="btn-ghost-light">
                     Become a Volunteer
