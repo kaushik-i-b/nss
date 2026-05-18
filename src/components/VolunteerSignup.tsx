@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { createPortal } from "react-dom";
 import { INDIA_STATES, getDistrictsForState } from "@/lib/india-states";
+import { isValidFormspreeActionUrl, normalizeFormspreeUrl } from "@/lib/formspree-utils";
 import { FORMSPREE_ENDPOINT } from "@/lib/site-config";
 
 type Status = "idle" | "submitting" | "success" | "error";
@@ -31,9 +32,37 @@ export default function VolunteerSignup({
   const [form, setForm] = useState(initialForm);
   const [status, setStatus] = useState<Status>("idle");
   const [error, setError] = useState<string | null>(null);
+  /** Loaded from /volunteer-form.json on the server (editable without rebuild). */
+  const [runtimeFormspreeUrl, setRuntimeFormspreeUrl] = useState<string | null>(
+    null
+  );
 
   useEffect(() => {
     setMounted(true);
+  }, []);
+
+  useEffect(() => {
+    let cancelled = false;
+    (async () => {
+      try {
+        const response = await fetch("/volunteer-form.json", {
+          cache: "no-store",
+        });
+        if (!response.ok) return;
+        const data = (await response.json()) as { formspreeUrl?: unknown };
+        const url =
+          typeof data.formspreeUrl === "string"
+            ? normalizeFormspreeUrl(data.formspreeUrl)
+            : "";
+        if (cancelled || !url || !isValidFormspreeActionUrl(url)) return;
+        setRuntimeFormspreeUrl(url);
+      } catch {
+        // ignore — fall back to build-time FORMSPREE_ENDPOINT
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   useEffect(() => {
@@ -56,15 +85,22 @@ export default function VolunteerSignup({
     setError(null);
   };
 
+  const formspreeActionUrl = useMemo(() => {
+    const fromRuntime =
+      runtimeFormspreeUrl && isValidFormspreeActionUrl(runtimeFormspreeUrl)
+        ? runtimeFormspreeUrl
+        : "";
+    const fromBuild = normalizeFormspreeUrl(FORMSPREE_ENDPOINT);
+    const fallback = fromRuntime || fromBuild;
+    return isValidFormspreeActionUrl(fallback) ? fallback : "";
+  }, [runtimeFormspreeUrl]);
+
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     setStatus("submitting");
     setError(null);
 
-    if (
-      !FORMSPREE_ENDPOINT ||
-      FORMSPREE_ENDPOINT.includes("REPLACE_ME")
-    ) {
+    if (!formspreeActionUrl) {
       setError(
         "Volunteer form is not yet configured. Please email info@nssind.org directly."
       );
@@ -73,7 +109,7 @@ export default function VolunteerSignup({
     }
 
     try {
-      const response = await fetch(FORMSPREE_ENDPOINT, {
+      const response = await fetch(formspreeActionUrl, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -305,8 +341,9 @@ export default function VolunteerSignup({
                   </button>
                 </div>
                 <p className="text-xs text-[color:var(--muted)]">
-                  Your details are stored privately on the National Secular
-                  Sangh server and only shared with your district coordinator.
+                  Submissions are sent securely via Formspree to our team at
+                  info@nssind.org and handled according to our privacy
+                  practices.
                 </p>
               </form>
             )}
