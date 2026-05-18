@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "npm run build:static",
+    "build": "npm run package:node",
     "build:static": "node scripts/build-static.mjs",
     "build:node": "next build",
     "start": "next start",

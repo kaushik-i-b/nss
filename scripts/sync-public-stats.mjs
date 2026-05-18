@@ -4,6 +4,7 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import Database from "better-sqlite3";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(__dirname, "..");
@@ -52,7 +53,6 @@ function computeFromJson() {
 }
 
 function computeFromSqlite() {
-  const Database = require("better-sqlite3");
   const db = new Database(sqlitePath, { readonly: true });
 
   const { volunteers } = db

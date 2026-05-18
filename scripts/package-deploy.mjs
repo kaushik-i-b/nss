@@ -51,17 +51,25 @@ if (!existsSync(sqliteFile)) {
   console.log("• No data/nss.sqlite yet — server will create it on first volunteer signup.");
 }
 
+const templates = path.join(root, "scripts", "deploy-templates");
 for (const [src, dest] of [
-  ["deploy/nss-site/start.sh", "start.sh"],
-  ["deploy/nss-site/ecosystem.config.js", "ecosystem.config.js"],
+  ["start.sh", "start.sh"],
+  ["ecosystem.config.js", "ecosystem.config.js"],
+  ["HOSTINGER-NODE.txt", "HOSTINGER-NODE.txt"],
 ]) {
-  const absSrc = path.join(root, src);
-  if (existsSync(absSrc)) cpSync(absSrc, path.join(stageRoot, dest));
+  cpSync(path.join(templates, src), path.join(stageRoot, dest));
 }
 try {
   execSync(`chmod +x "${path.join(stageRoot, "start.sh")}"`);
 } catch {
   /* best-effort */
+}
+
+if (process.platform === "darwin") {
+  console.warn(
+    "\n⚠️  Packaged on macOS: better-sqlite3 may crash on Linux Hostinger."
+  );
+  console.warn("   Build on the server or use Docker (see HOSTINGER-NODE.txt).\n");
 }
 
 console.log("• Creating dist/nss-site.tar.gz …");

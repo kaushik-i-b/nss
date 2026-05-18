@@ -1,0 +1,30 @@
+NODE + SQLITE DEPLOY (Hostinger Node.js or VPS)
+================================================
+
+Do NOT upload this to public_html only. Use Hostinger "Node.js Web App" or VPS.
+
+STEP 1 — Build on LINUX (required for SQLite)
+  better-sqlite3 must match the server OS. Either:
+  • SSH into Hostinger and run: git pull && npm ci && npm run package:node
+  • Or build in Docker on your Mac:
+      docker run --rm -v "$PWD":/app -w /app node:20-bookworm \
+        bash -lc "npm ci && npm run package:node"
+
+STEP 2 — Upload dist/nss-site/ to your Node app root (not mixed with old static files)
+
+STEP 3 — Hostinger Node.js panel
+  • Entry file: server.js  (or start.sh)
+  • Node version: 20.x
+  • Application root: folder containing server.js
+  • Start the application
+
+STEP 4 — Ensure data/ is writable (chmod 755 data)
+
+STEP 5 — Test
+  curl https://nssind.org/api/stats/
+  Should return JSON, not 503.
+
+If you still get 503:
+  • App crashed — check Node.js logs in hPanel
+  • Wrong PORT — Hostinger sets PORT; start.sh uses it automatically
+  • Mac-built zip on Linux — rebuild on server (see STEP 1)

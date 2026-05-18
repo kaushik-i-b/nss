@@ -1,0 +1,22 @@
+FIX 503 — STATIC SITE (recommended for nssind.org public_html)
+=============================================================
+
+A 503 on Hostinger means the domain is set to "Node.js" but no app is running.
+
+STEP 1 — Turn OFF Node.js for nssind.org
+  hPanel → Websites → nssind.org → Node.js → Stop / Remove application
+
+STEP 2 — Upload this static build
+  Unzip nss-site-static.zip
+  Upload ALL files inside nss-site-static/ to:
+    ~/domains/nssind.org/public_html/
+  (overwrite existing files)
+
+STEP 3 — Verify
+  Open https://nssind.org — should show HTTP 200, not 503.
+
+NOTES
+  • Volunteer form uses Formspree (works on static).
+  • Stats show counts from stats.json (updated when you rebuild & re-upload).
+  • For live SQLite stats, use the Node bundle (see HOSTINGER-NODE.txt) on a VPS
+    or build the Node zip ON THE SERVER (Linux), not on a Mac.
