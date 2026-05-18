@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import { DEFAULT_FORMSPREE_URL } from "@/lib/formspree-utils";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -35,6 +36,13 @@ export default function RootLayout({
         className="min-h-full flex flex-col bg-white text-[color:var(--foreground)]"
         suppressHydrationWarning
       >
+        <script
+          id="nss-formspree-config"
+          type="application/json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({ formspreeUrl: DEFAULT_FORMSPREE_URL }),
+          }}
+        />
         <Header />
         <main className="flex-1">{children}</main>
         <Footer />

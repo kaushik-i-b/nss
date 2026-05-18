@@ -3,7 +3,11 @@
 import { useEffect, useMemo, useState } from "react";
 import { createPortal } from "react-dom";
 import { INDIA_STATES, getDistrictsForState } from "@/lib/india-states";
-import { isValidFormspreeActionUrl, normalizeFormspreeUrl } from "@/lib/formspree-utils";
+import {
+  DEFAULT_FORMSPREE_URL,
+  readFormspreeFromDocument,
+  resolveFormspreeActionUrl,
+} from "@/lib/formspree-utils";
 import { FORMSPREE_ENDPOINT } from "@/lib/site-config";
 
 type Status = "idle" | "submitting" | "success" | "error";
@@ -32,37 +36,13 @@ export default function VolunteerSignup({
   const [form, setForm] = useState(initialForm);
   const [status, setStatus] = useState<Status>("idle");
   const [error, setError] = useState<string | null>(null);
-  /** Loaded from /volunteer-form.json on the server (editable without rebuild). */
-  const [runtimeFormspreeUrl, setRuntimeFormspreeUrl] = useState<string | null>(
-    null
-  );
+  const [formspreeUrl, setFormspreeUrl] = useState(DEFAULT_FORMSPREE_URL);
 
   useEffect(() => {
     setMounted(true);
-  }, []);
-
-  useEffect(() => {
-    let cancelled = false;
-    (async () => {
-      try {
-        const response = await fetch("/volunteer-form.json", {
-          cache: "no-store",
-        });
-        if (!response.ok) return;
-        const data = (await response.json()) as { formspreeUrl?: unknown };
-        const url =
-          typeof data.formspreeUrl === "string"
-            ? normalizeFormspreeUrl(data.formspreeUrl)
-            : "";
-        if (cancelled || !url || !isValidFormspreeActionUrl(url)) return;
-        setRuntimeFormspreeUrl(url);
-      } catch {
-        // ignore — fall back to build-time FORMSPREE_ENDPOINT
-      }
-    })();
-    return () => {
-      cancelled = true;
-    };
+    const fromDom = readFormspreeFromDocument();
+    if (fromDom) setFormspreeUrl(fromDom);
+    void resolveFormspreeActionUrl(FORMSPREE_ENDPOINT).then(setFormspreeUrl);
   }, []);
 
   useEffect(() => {
@@ -85,31 +65,16 @@ export default function VolunteerSignup({
     setError(null);
   };
 
-  const formspreeActionUrl = useMemo(() => {
-    const fromRuntime =
-      runtimeFormspreeUrl && isValidFormspreeActionUrl(runtimeFormspreeUrl)
-        ? runtimeFormspreeUrl
-        : "";
-    const fromBuild = normalizeFormspreeUrl(FORMSPREE_ENDPOINT);
-    const fallback = fromRuntime || fromBuild;
-    return isValidFormspreeActionUrl(fallback) ? fallback : "";
-  }, [runtimeFormspreeUrl]);
-
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     setStatus("submitting");
     setError(null);
 
-    if (!formspreeActionUrl) {
-      setError(
-        "Volunteer form is not yet configured. Please email info@nssind.org directly."
-      );
-      setStatus("error");
-      return;
-    }
+    const actionUrl = await resolveFormspreeActionUrl(FORMSPREE_ENDPOINT);
+    setFormspreeUrl(actionUrl);
 
     try {
-      const response = await fetch(formspreeActionUrl, {
+      const response = await fetch(actionUrl, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -224,7 +189,12 @@ export default function VolunteerSignup({
                 </div>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} className="px-6 py-5 space-y-4">
+              <form
+                action={formspreeUrl}
+                method="POST"
+                onSubmit={handleSubmit}
+                className="px-6 py-5 space-y-4"
+              >
                 <div className="grid sm:grid-cols-2 gap-4">
                   <label className="block text-sm">
                     <span className="font-semibold">Full name *</span>

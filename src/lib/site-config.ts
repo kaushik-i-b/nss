@@ -16,7 +16,9 @@
  * 3. Copy the form's POST URL (looks like https://formspree.io/f/xyzabcde).
  * 4. Paste it here, save the file, rebuild and redeploy.
  */
-export const FORMSPREE_ENDPOINT = "https://formspree.io/f/xykvzgoe";
+import { DEFAULT_FORMSPREE_URL } from "@/lib/formspree-utils";
+
+export const FORMSPREE_ENDPOINT = DEFAULT_FORMSPREE_URL;
 
 /**
  * Static counters shown on the homepage. Update these manually as the
