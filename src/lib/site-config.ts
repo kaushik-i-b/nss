@@ -1,8 +1,10 @@
 /**
  * Site-wide configuration.
  *
- * Volunteer stats are served by Next.js API routes (`/api/stats`, `/api/volunteers`).
- * Deploy with `output: "standalone"` and run `node server.js` (see npm run package).
+ * Volunteers and stats are stored in SQLite (`data/nss.sqlite`).
+ * Run with Node (`npm run dev` or `npm run package:node`) so `/api/*` routes work.
+ *
+ * Static-only Hostinger deploy: `npm run package` (stats baked into stats.json).
  */
 
 import { DEFAULT_FORMSPREE_URL } from "@/lib/formspree-utils";

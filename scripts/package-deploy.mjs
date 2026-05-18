@@ -46,10 +46,10 @@ const dataDir = path.join(root, "data");
 if (existsSync(dataDir)) {
   cpSync(dataDir, path.join(stageRoot, "data"), { recursive: true });
 }
-const volunteersFile = path.join(stageRoot, "data", "volunteers.json");
-const statsFile = path.join(stageRoot, "data", "stats.json");
-if (!existsSync(volunteersFile)) writeFileSync(volunteersFile, "[]\n");
-if (!existsSync(statsFile)) writeFileSync(statsFile, '{"programmes":0}\n');
+const sqliteFile = path.join(stageRoot, "data", "nss.sqlite");
+if (!existsSync(sqliteFile)) {
+  console.log("• No data/nss.sqlite yet — server will create it on first volunteer signup.");
+}
 
 for (const [src, dest] of [
   ["deploy/nss-site/start.sh", "start.sh"],

@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import {
   fetchLiveStats,
+  NSS_STATS_PATCH_EVENT,
   NSS_STATS_UPDATED_EVENT,
   type LiveStats,
 } from "@/lib/stats-api";
@@ -33,10 +34,22 @@ export default function LiveStats() {
     void refresh();
     const interval = setInterval(refresh, 5000);
     const onUpdate = () => void refresh();
+    const onPatch = (event: Event) => {
+      const detail = (event as CustomEvent<Partial<LiveStats>>).detail;
+      if (!detail) return;
+      setStats((prev) => ({
+        volunteers: prev.volunteers + (detail.volunteers ?? 0),
+        districts: prev.districts + (detail.districts ?? 0),
+        youthLeaders: prev.youthLeaders + (detail.youthLeaders ?? 0),
+        programmes: prev.programmes + (detail.programmes ?? 0),
+      }));
+    };
     window.addEventListener(NSS_STATS_UPDATED_EVENT, onUpdate);
+    window.addEventListener(NSS_STATS_PATCH_EVENT, onPatch);
     return () => {
       clearInterval(interval);
       window.removeEventListener(NSS_STATS_UPDATED_EVENT, onUpdate);
+      window.removeEventListener(NSS_STATS_PATCH_EVENT, onPatch);
     };
   }, [refresh]);
 
